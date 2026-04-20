@@ -1,1 +1,0 @@
-# Fariview_ICT9Jade_Q4SkillsTest_Valera_Maryonne
