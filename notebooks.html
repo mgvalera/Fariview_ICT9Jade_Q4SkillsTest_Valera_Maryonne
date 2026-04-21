@@ -4,7 +4,158 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Virtual Notebooks</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f2f2f2;
+     
+            background-image: repeating-linear-gradient(45deg, #e5e5e5, #e5e5e5 1px, transparent 1px, transparent 15px);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+      
+        .sidebar {
+            width: 200px;
+            background-color: #1a222b; 
+            color: white;
+            padding: 40px 20px;
+            flex-shrink: 0;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo {
+            width: 70px;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 25px;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links li.active a, .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 50px;
+            position: relative;
+        }
+
+        .content-header {
+            margin-bottom: 35px;
+        }
+
+        .title-badge {
+            background-color: #1a222b;
+            color: white;
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 22px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+      
+        .notebook-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .notebook-card {
+            background: #d9d9d9; 
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .notebook-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .notebook-card h3 {
+            margin-bottom: 15px;
+            font-size: 24px;
+            color: #2c3e50;
+        }
+
+        .card-image {
+            height: 100px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background-color: #fff;
+        }
+
+        .class-info {
+            font-size: 13px;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        .teacher-name {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #6c7a89;
+            border-radius: 6px;
+            width: 80%;
+        }
+
+        
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            background-color: #777;
+            color: white;
+            padding: 6px 15px;
+            font-size: 10px;
+            border-radius: 2px;
+        }
+    </style>
 </head>
 <body>
 
@@ -36,6 +187,7 @@
                     <p class="teacher-name">Ms. Francisco</p>
                     <div class="progress-bar"></div>
                 </div>
+
                 <div class="notebook-card">
                     <h3>English</h3>
                     <div class="card-image" style="background-image: url('https://www.euroschoolindia.com/blogs/wp-content/uploads/2024/01/importance-of-learning-english-jpg.webp');"></div>
@@ -43,6 +195,7 @@
                     <p class="teacher-name">Ms. Avila</p>
                     <div class="progress-bar"></div>
                 </div>
+
                 <div class="notebook-card">
                     <h3>Math</h3>
                     <div class="card-image" style="background-image: url('https://jimmymaths.com/wp-content/uploads/2025/09/Screenshot-2025-09-13-141900.jpg');"></div>
@@ -50,20 +203,23 @@
                     <p class="teacher-name">Mr. Ramos</p>
                     <div class="progress-bar"></div>
                 </div>
+
                 <div class="notebook-card">
                     <h3>Science</h3>
-                    <div class="card-image" style="background-image: url('hhttps://img.freepik.com/free-vector/hand-drawn-science-education-background_23-2148497851.jpg?semt=ais_hybrid&w=740&q=80');"></div>
+                    <div class="card-image" style="background-image: url('https://img.freepik.com/free-vector/hand-drawn-science-education-background_23-2148497851.jpg?semt=ais_hybrid&w=740&q=80');"></div>
                     <p class="class-info">9-Jade 2025-2026</p>
                     <p class="teacher-name">Ms. Talavera</p>
                     <div class="progress-bar"></div>
                 </div>
+
                 <div class="notebook-card">
                     <h3>Social Studies</h3>
-                    <div class="card-image" style="background-image: url('https://radiant.edu.np/wp-content/uploads/2023/02/soccc.jpg');"></div>
+                    <div class="card-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPsL3IDv68ogcpWiYW1my5bhibW2P6XRWSYg&s');"></div>
                     <p class="class-info">9-Jade 2025-2026</p>
                     <p class="teacher-name">Mr. Fernandez</p>
                     <div class="progress-bar"></div>
                 </div>
+
                 <div class="notebook-card">
                     <h3>Values Education</h3>
                     <div class="card-image" style="background-image: url('https://image.slidesharecdn.com/valuseducation-130821055515-phpapp01/85/Valus-education-1-320.jpg');"></div>
@@ -74,7 +230,7 @@
             </section>
 
             <footer class="footer">
-                Student Name | Grade & Section © 2026
+                Maryonne Valera | Grade 9 & Jade © 2026
             </footer>
         </main>
     </div>
